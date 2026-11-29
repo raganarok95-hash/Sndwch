@@ -46,7 +46,7 @@ export function html(r) {
 <div class="mono" style="position:absolute;left:84px;top:250px;font-size:28px">${r.fecha.split('-').reverse().join('/')}</div>
 <div class="disp" style="position:absolute;left:80px;top:300px;font-size:220px">Hoy hay</div>
 <div style="position:absolute;left:84px;right:84px;top:600px">${nombres}</div>
-<div class="voz" style="position:absolute;left:84px;bottom:330px;font-size:64px">Pídelo en sndwch.app</div>
+<div class="voz" style="position:absolute;left:84px;bottom:330px;font-size:64px">Pídelo en PedidosYa</div>
 <div class="mono" style="position:absolute;left:84px;bottom:280px;font-size:26px">DE ${hh(r.horario.abre)} A ${hh(r.horario.cierra)}</div>
 <div class="wm" style="position:absolute;left:84px;bottom:190px">SND<span class="mk"><i></i><i></i></span>WCH</div>
 </body></html>`;
