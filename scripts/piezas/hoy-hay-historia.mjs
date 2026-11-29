@@ -30,7 +30,19 @@ export function semanaAprobada(fecha, texto) {
 }
 const hh = (h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(2, '0')}`;
 
-export function html(r) {
+// Foto del día (propuesta 2026-11-29, espera el sí de Ezra): solo se usa si APROBADO.md tiene la línea «fotos: sí».
+// Rota por día entre las fotos de docs/marketing/hoy-hay/fotos/ cuyo sándwich está HOY en la lista (nunca uno agotado).
+const FOTOS = [['Philly', 'philly.jpg', 'center 75%'], ['Hoagie', 'hoagie.jpg'], ['Turkey', 'turkey.jpg']];
+export function fotoDelDia(r) {
+  const hay = FOTOS.filter(([n]) => r.hay.some((x) => x.nombre.includes(n)));
+  if (!hay.length) return null;
+  const dia = Math.round(Date.parse(`${r.fecha}T12:00:00Z`) / 864e5);
+  const [nombre, f, pos] = hay[dia % hay.length];
+  return { nombre, pos, ruta: new URL(`../../docs/marketing/hoy-hay/fotos/${f}`, import.meta.url).pathname };
+}
+
+export function html(r, foto = null) {
+  if (foto) return htmlConFoto(r, foto);
   const nombres = r.hay.map((x) => `<div class="it">${x.nombre.replace(/&/g, '&amp;').replace(/</g, '&lt;')}</div>`).join('');
   const tam = r.hay.length > 5 ? 74 : 92;
   return `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
@@ -52,15 +64,37 @@ export function html(r) {
 </body></html>`;
 }
 
-function renderizar(r, salida) {
+function htmlConFoto(r, foto) {
+  const tam = r.hay.length > 5 ? 52 : 60;
+  // Misma historia, con la foto arriba: se quitan fecha, título y lista de su sitio y se ponen debajo de la foto.
+  const lineas = html(r).split('\n').filter((l) => !/top:250px|top:300px|top:600px/.test(l));
+  const base = html(r).split('\n');
+  const mover = (re, top) => base.find((l) => re.test(l)).replace(re, top);
+  return lineas.join('\n').replace('</style>', `.it{font-size:${tam}px;padding:12px 0}
+.foto{position:absolute;left:0;top:0;width:1080px;height:760px;object-fit:cover;object-position:${foto.pos || 'center'};-webkit-mask-image:linear-gradient(#000 78%,transparent)}</style>`)
+    .replace('<body>', `<body><img class="foto" src="file://${foto.ruta}">
+${mover(/top:250px/, 'top:690px')}
+${mover(/top:300px;font-size:220px/, 'top:730px;font-size:160px')}
+${mover(/top:600px/, 'top:910px')}`);
+}
+
+function renderizar(r, salida, foto = null) {
   const tmp = '/tmp/hoy-hay.html';
-  writeFileSync(tmp, html(r));
+  writeFileSync(tmp, html(r, foto));
   const css = execFileSync('bash', ['scripts/piezas/fuentes-locales.sh'], { encoding: 'utf8' }).trim();
   execFileSync('node', ['scripts/piezas/maqueta.mjs', tmp, salida, '1080', '1920'], { env: { ...process.env, FUENTES_CSS: css }, stdio: 'inherit' });
 }
 
 if (process.argv[2] === '--muestra') {
   renderizar({ fecha: '2026-11-20', horario: { abre: 11, cierra: 22 }, hay: [{ nombre: 'Muestra uno' }, { nombre: 'Muestra dos' }, { nombre: 'Muestra tres' }, { nombre: 'Muestra cuatro' }, { nombre: 'Muestra cinco' }] }, process.argv[3] || '/tmp/hoy-hay.png');
+} else if (process.argv[2] === '--muestras-semana') {
+  // node scripts/piezas/hoy-hay-historia.mjs --muestras-semana <carpeta> <lunes>: las 7 historias de la semana con su foto.
+  const hay = ['Philly Cheesesteak', 'Turkey', 'Tuna Melt', 'Italian Hoagie', 'Classic Tuna'].map((nombre) => ({ nombre }));
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(`${process.argv[4]}T12:00:00Z`); d.setUTCDate(d.getUTCDate() + i);
+    const r = { fecha: d.toISOString().slice(0, 10), horario: { abre: 11, cierra: 22 }, hay };
+    renderizar(r, `${process.argv[3]}/hoy-hay-${r.fecha}.png`, fotoDelDia(r));
+  }
 } else if (process.argv[2] === '--probar-semana') {
   const ok = lunesDe('2026-11-20') === '2026-11-16' && lunesDe('2026-11-16') === '2026-11-16' && lunesDe('2026-11-22') === '2026-11-16'
     && semanaAprobada('2026-11-20', '# x\n- 2026-11-16\n') && !semanaAprobada('2026-11-24', '- 2026-11-16')
@@ -79,7 +113,7 @@ if (process.argv[2] === '--muestra') {
   if (Date.parse(publicarDesde) < Date.now()) { console.log('· «hoy hay»: las 11:00 ya pasaron, no sale tarde'); process.exit(0); }
   const src = `h-hoy-hay-${r.fecha.replace(/-/g, '')}`;
   if ((await pedir(`${SB}/rest/v1/marketing_calendar?src=eq.${src}&select=id`)).length) { console.log(`· ${src} ya estaba programada`); process.exit(0); }
-  renderizar(r, '/tmp/hoy-hay.png');
+  renderizar(r, '/tmp/hoy-hay.png', /^fotos: sí/m.test(aprobado) ? fotoDelDia(r) : null);
   const ruta = `historias/${src}.png`;
   await pedir(`${SB}/storage/v1/object/${BUCKET}/${ruta}`, { method: 'POST', headers: { 'Content-Type': 'image/png', 'x-upsert': 'true' }, body: readFileSync('/tmp/hoy-hay.png') });
   await pedir(`${SB}/rest/v1/marketing_calendar`, {
