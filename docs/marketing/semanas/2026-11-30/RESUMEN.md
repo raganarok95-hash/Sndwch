@@ -22,3 +22,5 @@ marketing). (2) TURKEY ya no lleva pimiento: la foto de la
 mesa de la oficina lo muestra con pimiento. Equipo de marketing la recortó para que no se vea (2026-11-23): no se rehace.
 
 **Necesita el sí de Ezra:** las 3 imágenes nuevas en Figma (`PROMPTS.md`) y publicar.
+
+**Quedó vieja (2026-11-30):** desde el 26-nov el feed va todo a PedidosYa; estas piezas usaban herramientas de la app (programado, grupo, combo con descuento) y no se producen.
