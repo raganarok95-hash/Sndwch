@@ -99,10 +99,10 @@ async function waitForIgContainerReady(creationId: string, token: string, host =
   for (let i = 0; i < 40; i++) {
     const status = await metaGraphGet(creationId, { fields: "status_code", access_token: token }, host);
     if (status.status_code === "FINISHED") return;
-    if (status.status_code === "ERROR") throw new ApiError("Meta no pudo procesar el video (status ERROR).", 502);
+    if (status.status_code === "ERROR") throw new ApiError("Meta no pudo procesar la publicación (status ERROR).", 502);
     await new Promise((resolve) => setTimeout(resolve, 3000));
   }
-  throw new ApiError("El video de Instagram sigue procesándose después de 2 minutos — reintenta la publicación en unos minutos.", 504);
+  throw new ApiError("Instagram sigue procesando la publicación después de 2 minutos — reintenta en unos minutos.", 504);
 }
 
 // La página y su token, a partir del ÚNICO secret META_PAGE_ACCESS_TOKEN (2026-10-08). Sirve con
@@ -309,7 +309,7 @@ async function publishCalendarEntry(entry: any): Promise<string> {
     const container = await metaGraphPost(`${igUserId}/media`, { ...plan.padre, access_token: tok });
     const creationId = String(container.id || "");
     if (!creationId) throw new ApiError("Meta no devolvió un contenedor de media válido.", 502);
-    if (isVideo) await waitForIgContainerReady(creationId, tok);
+    await waitForIgContainerReady(creationId, tok);
     const published = await metaGraphPost(`${igUserId}/media_publish`, {
       creation_id: creationId,
       access_token: tok,
@@ -392,7 +392,9 @@ export async function publicarConInstagramLogin(entry: any, caption: string, isV
   const container = await metaGraphPost(`${igLoginId}/media`, { ...plan.padre, access_token: tok }, GRAPH_IG);
   const creationId = String(container.id || "");
   if (!creationId) throw new ApiError("Instagram no devolvió un contenedor de media válido.", 502);
-  if (isVideo) await waitForIgContainerReady(creationId, tok, GRAPH_IG);
+  // También foto y carrusel (2026-11-30): publicar antes de FINISHED da «Media ID is not available»
+  // (el carrusel del Hoagie falló así dos veces seguidas; las historias, a veces).
+  await waitForIgContainerReady(creationId, tok, GRAPH_IG);
   const published = await metaGraphPost(`${igLoginId}/media_publish`, { creation_id: creationId, access_token: tok }, GRAPH_IG);
   return String(published.id || "");
 }
