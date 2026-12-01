@@ -1,0 +1,29 @@
+name: Subir archivos al bucket
+
+# Sube archivos del repo al bucket público marketing-images (scripts/piezas/subir-archivos.mjs).
+# No publica ni toca el calendario.
+on:
+  workflow_dispatch:
+    inputs:
+      destino:
+        description: carpeta dentro del bucket
+        required: true
+      archivos:
+        description: rutas del repo separadas por espacio
+        required: true
+
+jobs:
+  subir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Subir
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          DESTINO: ${{ inputs.destino }}
+          ARCHIVOS: ${{ inputs.archivos }}
+        run: node scripts/piezas/subir-archivos.mjs "$DESTINO" $ARCHIVOS
