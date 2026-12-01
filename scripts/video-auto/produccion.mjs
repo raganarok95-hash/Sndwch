@@ -9,7 +9,17 @@ export const BUCKET = 'marketing-images';
 export async function conectar() {
   const tok = process.env.SUPABASE_ACCESS_TOKEN;
   if (!tok) throw new Error('Falta SUPABASE_ACCESS_TOKEN');
-  const keys = await (await fetch(`https://api.supabase.com/v1/projects/${REF}/api-keys?reveal=true`, { headers: { Authorization: `Bearer ${tok}` } })).json();
+  // La API de Supabase a veces responde una página HTML (30-nov: «Unexpected token '<'» y Datos de la
+  // semana no salió). Se reintenta antes de rendirse.
+  let keys;
+  for (let i = 1; ; i++) {
+    const r = await fetch(`https://api.supabase.com/v1/projects/${REF}/api-keys?reveal=true`, { headers: { Authorization: `Bearer ${tok}` } });
+    const t = await r.text();
+    try { keys = JSON.parse(t); break; } catch {
+      if (i >= 4) throw new Error(`La API de Supabase no devolvió JSON (${r.status}): ${t.slice(0, 120)}`);
+      await new Promise((ok) => setTimeout(ok, i * 5000));
+    }
+  }
   const servicio = (keys.find((k) => k.name === 'service_role') || {}).api_key;
   if (!servicio) throw new Error('No se obtuvo la llave de servicio');
   console.log(`::add-mask::${servicio}`);
