@@ -1,4 +1,6 @@
-# Tanda de la semana 30-nov a 6-dic (para un solo sí de Ezra)
+# Tanda de la semana 30-nov a 6-dic
+
+**APROBADA por Ezra el 2026-12-01 («Todos»).** Programada en marketing_calendar (videos en el bucket marketing-images/tanda-2026-11-30/): mar 1 19:00 Philly · mié 2 19:00 Hoagie · jue 3 19:00 Turkey · vie 4 12:00 carrusel Turkey · sáb 5 19:00 bebidas. Se corrió un día porque el lunes ya había pasado. Historias con foto activadas (APROBADO.md, «fotos: sí»).
 
 Todo invita a PedidosYa, sin precio. Instagram sale solo desde marketing_calendar al aprobar; TikTok se sube a mano con el mismo video (no hay conexión con TikTok).
 
