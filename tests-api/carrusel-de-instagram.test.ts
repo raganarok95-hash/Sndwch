@@ -34,3 +34,12 @@ Deno.test("una historia sale como STORIES, sin texto", () => {
   assertEquals(contenedoresDeInstagram({ formato: "historia", media_type: "image", image_url: URLS[0] }, "t"), { hijos: [], padre: { image_url: URLS[0], media_type: "STORIES" } });
   assertEquals(contenedoresDeInstagram({ formato: "historia", media_type: "video", video_url: "v.mp4" }, "t").padre.media_type, "STORIES");
 });
+
+// Reel de prueba (2026-12-01): si datos.trial se pierde, el reel sale a los seguidores y nadie nota
+// que no llegó a gente nueva; si se cuela sin pedirlo, un reel normal no lo ven los seguidores.
+Deno.test("un reel con datos.trial sale como reel de prueba, y sin él sale normal", () => {
+  const conTrial = contenedoresDeInstagram({ media_type: "video", video_url: "https://x/v.mp4", datos: { trial: true } }, "t");
+  assertEquals(conTrial.padre.trial_params, JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }));
+  const normal = contenedoresDeInstagram({ media_type: "video", video_url: "https://x/v.mp4", datos: {} }, "t");
+  assertEquals(normal.padre.trial_params, undefined);
+});

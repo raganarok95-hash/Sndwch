@@ -254,7 +254,13 @@ export function contenedoresDeInstagram(entry: any, caption: string): { hijos: R
   if (entry.formato === "historia") {
     return { hijos: [], padre: entry.media_type === "video" ? { video_url: String(entry.video_url), media_type: "STORIES" } : { image_url: String(entry.image_url), media_type: "STORIES" } };
   }
-  if (entry.media_type === "video") return { hijos: [], padre: { video_url: String(entry.video_url), media_type: "REELS", caption } };
+  if (entry.media_type === "video") {
+    const padre: Record<string, string> = { video_url: String(entry.video_url), media_type: "REELS", caption };
+    // Reel de prueba (trial reel, 2026-12-01): Instagram lo muestra primero solo a quien NO sigue la
+    // cuenta, y si rinde lo pasa solo a los seguidores (SS_PERFORMANCE). Se pide con datos.trial.
+    if (entry.datos?.trial) padre.trial_params = JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" });
+    return { hijos: [], padre };
+  }
   const laminas: string[] = Array.isArray(entry.datos?.laminas) ? entry.datos.laminas.map(String).filter(Boolean) : [];
   if (laminas.length > 10) throw new ApiError("Instagram acepta hasta 10 láminas por carrusel.", 400);
   if (laminas.length >= 2) {
