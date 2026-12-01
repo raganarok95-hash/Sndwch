@@ -9,7 +9,7 @@ const caja = (html) => `<html><head><style>${CSS} body{margin:0;width:1080px;hei
 const caja2 = (lineas, top) => `<div style="position:absolute;top:${top}px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:6px">${
   lineas.map(l => `<span style="background:#fff;color:#111;font-family:Archivo;font-weight:800;font-size:58px;line-height:1.15;padding:6px 22px;border-radius:14px">${l}</span>`).join('')}</div>`;
 const CAPAS = {
-  'nativo-datazo': caja2(['tiro un datazo 🤫', '20% en todos los sándwiches', 'de SND//WCH en PedidosYa'], 330),
+  'nativo-datazo': caja2(['tiro un datazo 🤫', '20% en todos los Signatures', 'de SND//WCH en PedidosYa'], 330),
   'nativo-debe': caja2(['mándaselo al que', 'te debe un almuerzo 😮‍💨'], 330),
 };
 (async () => {
