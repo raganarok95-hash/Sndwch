@@ -38,6 +38,15 @@ await p.evaluate(() => document.fonts.load('800 64px Archivo').then(() => docume
 await p.screenshot({ path: capa, omitBackground: true });
 await b.close();
 
+// Una toma de video (Flow): se escala a 1080×1920, se le pone la capa y se deja su sonido.
+if (/\.(mp4|mov|webm)$/i.test(foto)) {
+  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', foto, '-i', capa, '-filter_complex',
+    '[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920[f];[f][1:v]overlay=0:0,format=yuv420p[v]',
+    '-map', '[v]', '-map', '0:a?', '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'aac', '-movflags', '+faststart', salida]);
+  console.log(salida);
+  process.exit(0);
+}
+
 // 8 s a 30 fps. La foto se escala a 2160 de ancho (margen para el movimiento) y se recorta a 1080×1920.
 const N = 240;
 const z = { entra: `1+0.12*on/${N}`, sale: `1.12-0.12*on/${N}`, sube: '1.08' }[mov];

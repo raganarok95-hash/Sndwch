@@ -25,3 +25,13 @@ Música en TikTok: un sonido de «Tendencias» del día.
 | combo-tunamelt | Tuna Melt + té frío. Mándaselo a tu compañero de almuerzo |
 | combo-hoagie | Hoagie + té frío para compartir el antojo |
 | combo-classictuna | Classic Tuna + té frío: almuerzo sin pensarlo |
+
+## Con tomas nuevas de Flow (1-dic, Veo 3.1 Lite; tomas crudas en la rama estudio, docs/marketing/estudio/hecho/2026-12-01-volumen/)
+
+| video | frase |
+|---|---|
+| flow/flow-philly-estira | Etiqueta a quien le debes un Philly |
+| flow/flow-turkey-gira | Turkey fresco para el almuerzo de hoy |
+| flow/flow-hoagie-cierra | El Hoagie que se cierra solo para ti |
+| flow/flow-classictuna-lascas | Atún de verdad, en lascas. Mándaselo a tu antojo |
+| flow/flow-tunamelt-estira | Mándaselo a quien ama el queso |
