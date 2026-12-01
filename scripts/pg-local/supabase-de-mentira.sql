@@ -68,5 +68,7 @@ create table if not exists storage.objects (
 );
 
 create schema if not exists auth;
+-- auth.users: la referencia de tlmd_profiles (2026-11-30, objetos de fuera de la app).
+create table if not exists auth.users (id uuid primary key);
 create or replace function auth.uid() returns uuid language sql stable as $f$ select null::uuid $f$;
 create or replace function auth.role() returns text language sql stable as $f$ select 'service_role'::text $f$;
