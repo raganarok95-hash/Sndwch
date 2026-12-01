@@ -18,3 +18,6 @@ no se produce. El 30CM ya salió el 2-dic. MEATBALL no está en PedidosYa. LEMON
 **Necesita el sí de Ezra:** las 3 imágenes nuevas en Figma (`PROMPTS.md`) y publicar.
 
 **Producido (2026-12-01, Ezra: «Todos»):** `final-*.jpg` con 3 imágenes nuevas de Figma (`fotos/`, montadas con `FINAL=1`). Fieles a la carta: TURKEY sin pimiento ni queso, sartén y no plancha. Nada publicado.
+
+## 2026-12-01: semana DETENIDA
+Ezra rechazó «Se saltea cuando pides» y «Uno para ti. Otro para el de al lado» (venden proceso y logística, no antojo) y el esquema entero de afiches. Las maquetas `maqueta-1-tan-jugoso` y `maqueta-2-se-estira` quedan como borrador del mismo esquema: no se producen. Lo que sigue: `docs/marketing/REPLANTEO_2026-12-01.md`.

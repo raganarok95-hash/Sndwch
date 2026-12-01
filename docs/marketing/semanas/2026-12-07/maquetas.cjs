@@ -27,7 +27,7 @@ const BASE = `*{box-sizing:border-box;margin:0;padding:0}body{font-family:Archiv
 .hueco div{background:rgba(239,230,212,.94);border:3px dashed ${P.tinta};padding:28px 32px;font:600 24px/1.4 'IBM Plex Mono',monospace;color:${P.tinta};max-width:820px}`;
 const marca = (c) => `<div class="marca" style="color:${c}">SND<span class="b"><i class="g"></i><i class="c"></i></span>WCH</div>`;
 // Con FINAL=1 el recuadro se reemplaza por la imagen nueva aprobada (cuando Ezra dé el sí), en el orden de PIEZAS.
-const FINAL = !!process.env.FINAL, FOTOS = ['s07-sarten.png', 's07-para-dos.png', 's07-con-bebida.png'];
+const FINAL = !!process.env.FINAL, FOTOS = ['s07-tan-jugoso.png', 's07-se-estira.png', 's07-con-bebida.png'];
 let iFoto = 0;
 const hueco = (alto, texto) => FINAL ? `<div class="abs" style="left:0;right:0;bottom:0;height:${alto}px;background:url('file://${D}/fotos/${FOTOS[iFoto++]}') center/cover"></div>` : huecoMaqueta(alto, texto);
 const huecoMaqueta = (alto, texto) => `<div class="hueco" style="height:${alto}px"><div>IMAGEN NUEVA (Figma, espera tu sí)<br><br>${texto}</div></div>`;
@@ -36,24 +36,23 @@ const caja = (fondo, dentro) => `<div style="position:relative;width:1080px;heig
 
 const PY = (c, top) => `<div class="abs mono" style="left:70px;top:${top}px;font-size:24px;color:${c}">PÍDELO EN PEDIDOSYA · BUSCA SND//WCH</div>`;
 const PIEZAS = {
-  // Mar 8 dic, 12:00 · El PHILLY en la sartén: el proceso, no el producto terminado (los posts diarios ya lo muestran
-  // terminado). La carta dice «res laminada que se saltea en el momento»; no hay plancha, es sartén.
-  '1-se-saltea': caja(P.verde, `
+  // Mar 8 dic, 12:00 · PHILLY: lo rico, no el proceso (Ezra, 2026-12-01: «La gente solo quiere que esté delicioso, les da
+  // igual como se haga»). El titular es un hecho de la carta: «Tan jugoso que no lleva salsa».
+  '1-tan-jugoso': caja(P.verde, `
     <div class="abs" style="left:70px;top:60px;right:70px;display:flex;justify-content:space-between;align-items:flex-start">
       <div class="mono" style="font-size:26px;color:${P.tan}">PHILLY CHEESESTEAK</div>${marca(P.papel)}</div>
-    <div class="abs disp" style="left:70px;top:120px;font-size:150px;color:${P.papel}">Se saltea<br><span style="color:${P.oro}">cuando pides.</span></div>
-    <div class="abs voz" style="left:70px;top:450px;width:900px;font-size:38px;line-height:1.12;color:${P.papel}">La res laminada entra a la sartén con tu pedido, con la cebolla y el pimiento.</div>
-    ${PY(P.tan, 545)}
-    ${hueco(740, 'Sartén negra grande vista de cerca y un poco desde arriba: res en láminas finas salteándose con cebolla y tiras de pimiento verde, vapor, una espátula de madera moviéndola. Luz cálida de cocina de día. Sin plancha, sin manos con cara, sin texto.')}`),
-  // Jue 10 dic, 12:30 · Para dos: una bolsa kraft abierta, vista desde arriba, con dos sándwiches distintos envueltos.
-  // Da una razón para pedir dos en el mismo envío.
-  '2-para-dos': caja(P.papel, `
+    <div class="abs disp" style="left:70px;top:120px;font-size:128px;color:${P.papel}">Tan jugoso<br><span style="color:${P.oro}">que no lleva<br>salsa.</span></div>
+    <div class="abs voz" style="left:70px;top:500px;width:900px;font-size:38px;line-height:1.12;color:${P.papel}">Res, cebolla y pimiento con cheddar fundido encima. No le hace falta nada más.</div>
+    ${PY(P.tan, 595)}
+    ${hueco(690, 'PHILLY CHEESESTEAK de 15 cm partido por la mitad, el corte mirando a cámara, muy de cerca: res laminada jugosa con cebolla y tiras de pimiento verde, cheddar fundido cayendo por el borde, pan de corteza dorada. Una mano sostiene una mitad. Sin salsa visible, sin caras, sin texto. Fiel a 85 g de res.')}`),
+  // Jue 10 dic, 12:30 · TUNA MELT: el momento del primer mordisco con el cheddar que se estira (frase de la carta).
+  '2-se-estira': caja(P.papel, `
     <div class="abs" style="left:70px;top:60px;right:70px;display:flex;justify-content:space-between">
-      <div class="mono" style="font-size:26px;color:${P.tinta}">UN SOLO ENVÍO</div>${marca(P.tinta)}</div>
-    <div class="abs disp" style="left:70px;top:120px;font-size:140px;color:${P.tinta}">Uno para ti.<br><span style="color:#6C7860">Otro para<br>el de al lado.</span></div>
-    <div class="abs voz" style="left:70px;top:560px;width:900px;font-size:38px;line-height:1.12;color:${P.tinta}">Pide dos distintos y llegan juntos, en la misma bolsa.</div>
-    ${PY(P.tinta, 640)}
-    ${hueco(650, 'Bolsa kraft lisa abierta vista desde arriba sobre una mesa clara: adentro, dos sándwiches de 15 cm distintos y fieles a la carta, medio envueltos en kraft (un TURKEY: pavo en pliegues, lechuga, tomate y cebolla morada, sin pimiento ni queso; y un TUNA MELT: atún bajo cheddar fundido). Dos manos, una de cada lado, toman uno cada una. Sin caras, sin texto. El sticker oficial se monta después.')}`),
+      <div class="mono" style="font-size:26px;color:${P.tinta}">TUNA MELT</div>${marca(P.tinta)}</div>
+    <div class="abs disp" style="left:70px;top:120px;font-size:140px;color:${P.tinta}">El cheddar<br><span style="color:#6C7860">se estira.</span></div>
+    <div class="abs voz" style="left:70px;top:440px;width:900px;font-size:38px;line-height:1.12;color:${P.tinta}">Atún en lascas gruesas bajo cheddar fundido, caliente desde el primer mordisco.</div>
+    ${PY(P.tinta, 530)}
+    ${hueco(760, 'TUNA MELT de 15 cm: dos manos separan las dos mitades y el cheddar fundido se estira en hilos entre ellas; adentro, atún en lascas gruesas (no pasta) con mayonesa. Pan de corteza dorada. Fondo cálido desenfocado, luz de día. Sin vegetales, sin caras, sin texto.')}`),
   // Sáb 12 dic, 11:00 · Con su bebida: el combo de PedidosYa (sándwich de 15CM + bebida de 500 ml). Las bebidas que están
   // en PedidosYa son THE BLOOM, COLD BREW y THE COOL (LEMON TEA y THE CHAI solo por la web).
   '3-con-bebida': caja('#6C7860', `
