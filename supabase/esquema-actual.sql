@@ -4,7 +4,7 @@
 -- migraciones NO reconstruyen la base (las tablas originales nacieron fuera del historial): con
 -- este archivo sí. Restaurar = cargar este archivo y después los datos del respaldo.
 --
--- foto-tomada-tras-migracion: 20261117010219
+-- foto-tomada-tras-migracion: 20261130014023
 
 create sequence if not exists public.ingredient_purchases_id_seq as bigint increment 1 minvalue 1 maxvalue 9223372036854775807 start 1;
 
@@ -600,6 +600,26 @@ create table public.store_hours (
   updated_at timestamp with time zone default now() not null
 );
 
+create table public.tlmd_profiles (
+  id uuid not null,
+  codename text not null,
+  slug text not null,
+  badge bigint generated always as identity not null,
+  face text,
+  pr integer default 0 not null,
+  games integer default 0 not null,
+  wins integer default 0 not null,
+  created_at timestamp with time zone default now() not null,
+  hidden boolean default false not null
+);
+
+create table public.tlmd_rooms (
+  code text not null,
+  v bigint default 0 not null,
+  state jsonb not null,
+  updated_at timestamp with time zone default now() not null
+);
+
 create table public.transactions (
   id text default (gen_random_uuid())::text not null,
   customer_phone text not null,
@@ -830,6 +850,16 @@ alter table public.store_hours add constraint store_hours_pkey PRIMARY KEY (week
 
 alter table public.store_hours add constraint store_hours_weekday_check CHECK (((weekday >= 0) AND (weekday <= 6)));
 
+alter table public.tlmd_profiles add constraint tlmd_profiles_badge_key UNIQUE (badge);
+
+alter table public.tlmd_profiles add constraint tlmd_profiles_codename_check CHECK (((char_length(codename) >= 3) AND (char_length(codename) <= 14)));
+
+alter table public.tlmd_profiles add constraint tlmd_profiles_pkey PRIMARY KEY (id);
+
+alter table public.tlmd_profiles add constraint tlmd_profiles_slug_key UNIQUE (slug);
+
+alter table public.tlmd_rooms add constraint tlmd_rooms_pkey PRIMARY KEY (code);
+
 alter table public.transactions add constraint transactions_pkey PRIMARY KEY (id);
 
 alter table public.visitas_por_origen add constraint visitas_por_origen_pkey PRIMARY KEY (dia, src);
@@ -865,6 +895,8 @@ alter table public.recurring_orders add constraint recurring_orders_address_id_f
 alter table public.refunds_due add constraint refunds_due_order_id_fkey FOREIGN KEY (order_id) REFERENCES orders(id);
 
 alter table public.saved_addresses add constraint saved_addresses_customer_phone_fkey FOREIGN KEY (customer_phone) REFERENCES customers(phone);
+
+alter table public.tlmd_profiles add constraint tlmd_profiles_id_fkey FOREIGN KEY (id) REFERENCES auth.users(id) ON DELETE CASCADE;
 
 alter table public.transactions add constraint transactions_customer_phone_fkey FOREIGN KEY (customer_phone) REFERENCES customers(phone);
 
@@ -2252,6 +2284,41 @@ AS $function$
 $function$
 ;
 
+CREATE OR REPLACE FUNCTION public.tlmd_award(p_uid uuid, p_pts integer, p_win boolean)
+ RETURNS void
+ LANGUAGE sql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+  update public.tlmd_profiles set pr = pr + greatest(p_pts,0), games = games + 1, wins = wins + case when p_win then 1 else 0 end where id = p_uid;
+$function$
+;
+
+CREATE OR REPLACE FUNCTION public.tlmd_save(p_code text, p_old bigint, p_state jsonb, p_create boolean)
+ RETURNS boolean
+ LANGUAGE plpgsql
+ SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+declare n int;
+begin
+  if p_create then
+    delete from public.tlmd_rooms where updated_at < now() - interval '2 days';
+    insert into public.tlmd_rooms(code, v, state) values (p_code, (p_state->>'v')::bigint, p_state)
+      on conflict (code) do nothing;
+  else
+    update public.tlmd_rooms set v = (p_state->>'v')::bigint, state = p_state, updated_at = now()
+      where code = p_code and v = p_old;
+  end if;
+  get diagnostics n = row_count;
+  if n > 0 then
+    -- solo un aviso con la versión: cada celular pide su propia vista al servidor
+    perform realtime.send(jsonb_build_object('ping', true, 'code', p_code, 'v', (p_state->>'v')::bigint), 'state', 'tlmd-' || p_code, false);
+  end if;
+  return n > 0;
+end $function$
+;
+
 CREATE OR REPLACE FUNCTION public.verify_cron_secret(p_secret text)
  RETURNS boolean
  LANGUAGE plpgsql
@@ -2415,6 +2482,10 @@ revoke all on function public.reverse_referral_bonus(p_referred_phone text, p_re
 
 revoke all on function public.table_sizes(p_limit integer) from public; grant execute on function public.table_sizes(p_limit integer) to postgres; grant execute on function public.table_sizes(p_limit integer) to service_role;
 
+revoke all on function public.tlmd_award(p_uid uuid, p_pts integer, p_win boolean) from public; grant execute on function public.tlmd_award(p_uid uuid, p_pts integer, p_win boolean) to postgres; grant execute on function public.tlmd_award(p_uid uuid, p_pts integer, p_win boolean) to service_role;
+
+revoke all on function public.tlmd_save(p_code text, p_old bigint, p_state jsonb, p_create boolean) from public; grant execute on function public.tlmd_save(p_code text, p_old bigint, p_state jsonb, p_create boolean) to postgres; grant execute on function public.tlmd_save(p_code text, p_old bigint, p_state jsonb, p_create boolean) to service_role;
+
 revoke all on function public.verify_cron_secret(p_secret text) from public; grant execute on function public.verify_cron_secret(p_secret text) to postgres; grant execute on function public.verify_cron_secret(p_secret text) to service_role;
 
 revoke all on function public.verify_login_code(p_email text, p_code text, p_max_attempts integer) from public; grant execute on function public.verify_login_code(p_email text, p_code text, p_max_attempts integer) to postgres; grant execute on function public.verify_login_code(p_email text, p_code text, p_max_attempts integer) to service_role;
@@ -2515,6 +2586,10 @@ alter table public.secret_signature enable row level security;
 
 alter table public.store_hours enable row level security;
 
+alter table public.tlmd_profiles enable row level security;
+
+alter table public.tlmd_rooms enable row level security;
+
 alter table public.transactions enable row level security;
 
 alter table public.visitas_por_origen enable row level security;
@@ -2522,6 +2597,10 @@ alter table public.visitas_por_origen enable row level security;
 alter table public.waitlist_signups enable row level security;
 
 alter table public.zone_waitlist enable row level security;
+
+create policy "editar mi retrato" on public.tlmd_profiles as PERMISSIVE for UPDATE to authenticated using ((( SELECT auth.uid() AS uid) = id)) with check ((( SELECT auth.uid() AS uid) = id));
+
+create policy "perfiles visibles" on public.tlmd_profiles as PERMISSIVE for SELECT to anon, authenticated using (true);
 
 grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.ad_spend to service_role;
 
@@ -2610,6 +2689,14 @@ grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on
 grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.secret_signature to service_role;
 
 grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.store_hours to service_role;
+
+grant SELECT on table public.tlmd_profiles to anon;
+
+grant SELECT on table public.tlmd_profiles to authenticated;
+
+grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.tlmd_profiles to service_role;
+
+grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.tlmd_rooms to service_role;
 
 grant DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE on table public.transactions to service_role;
 
