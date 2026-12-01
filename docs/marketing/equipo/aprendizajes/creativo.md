@@ -41,3 +41,5 @@ manda Ezra se miran antes de diseñar (`referentes/ideas/`).
 - Recetas/operativo: «todo debe ser como ya existe entonces laminado como ya venden».
 
 - **2026-11-12, Ezra:** aprobó «WICHO llega tarde» («Sí, sigamos»): el origen contado como historia de los hermanos con remate («No hacía falta viajar»), no como documento ni dato curioso.
+
+- **2026-12-01, Ezra (rechazo de la semana del 7-dic):** «pedir dos distintos en la misma bolsa es lo más básico, tampoco vende» · «Tu frase de se saltea en el momento no vende» · «La gente solo quiere que esté delicioso, les da igual cómo se haga» · «estás haciendo la misma publicidad, el mismo esquema y todo lo que no nos está funcionando». Regla: se vende el antojo (se ve rico, en movimiento), nunca el proceso ni la logística (cómo se hace, cómo llega, cómo se pide). Se acabó el afiche semanal de bloque de color; va video corto diario para Reels y TikTok. Ver docs/marketing/REPLANTEO_2026-12-01.md.

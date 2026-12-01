@@ -9,3 +9,5 @@
   un momento distinto que calce con la luz de su foto aprobada, y se mide por la hora o el día de
   sus pedidos (`?src=`) contra el total. El conjunto de Meta entrega solo 11:00–14:00 y
   18:00–21:00: un momento fuera de esas horas no se puede probar.
+
+- **2026-12-01, Ezra (rechazo de la semana del 7-dic):** «pedir dos distintos en la misma bolsa es lo más básico, tampoco vende» · «Tu frase de se saltea en el momento no vende» · «La gente solo quiere que esté delicioso, les da igual cómo se haga» · «estás haciendo la misma publicidad, el mismo esquema y todo lo que no nos está funcionando». Regla: se vende el antojo (se ve rico, en movimiento), nunca el proceso ni la logística (cómo se hace, cómo llega, cómo se pide). Se acabó el afiche semanal de bloque de color; va video corto diario para Reels y TikTok. Ver docs/marketing/REPLANTEO_2026-12-01.md.
