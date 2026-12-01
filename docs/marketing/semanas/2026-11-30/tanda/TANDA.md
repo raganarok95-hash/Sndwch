@@ -23,7 +23,7 @@ Historias con foto: el script ya lo sabe hacer (scripts/piezas/hoy-hay-historia.
 ## Captions de Instagram
 
 **Philly (lun 30)**
-Res laminada que se saltea en el momento, cebolla, pimiento y cheddar que lo amarra todo. Sin salsa: no le hace falta.
+Res laminada que se saltea en el momento, cebolla, pimiento y cheddar que lo amarra todo.
 Pídelo en PedidosYa: búscanos como SND//WCH.
 
 **Arma tu Hoagie (mar 1)**
