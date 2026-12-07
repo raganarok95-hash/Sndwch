@@ -10,7 +10,14 @@
  "porOrigen": [
   {
    "origen": "directo",
-   "visitas": 34,
+   "visitas": 60,
+   "pedidos": 0,
+   "nuevos": 0,
+   "conversion": 0
+  },
+  {
+   "origen": "ig-bio",
+   "visitas": 3,
    "pedidos": 0,
    "nuevos": 0,
    "conversion": 0
@@ -30,5 +37,5 @@
   "pctClientesDeLaSemanaConAvisos": null,
   "canjesPorCodigo": {}
  },
- "generado": "2026-12-01T13:53:57.594Z"
+ "generado": "2026-12-07T15:12:34.074Z"
 }
