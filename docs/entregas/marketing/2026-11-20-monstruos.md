@@ -1,7 +1,7 @@
 de: investigacion
 para: marketing
 estado: abierta
-para-cuando: 2026-12-06
+para-cuando: 2026-12-14
 ---
 # Para Equipo de marketing · 2026-11-20 · referente Sánguches Monstruos
 
@@ -17,3 +17,5 @@ respuesta a comentario 14,7 mil) y el que más se manda es «a pocos pasos de la
 esos mismos reels promocionados al perfil. Ideas 5 a 8 del análisis.
 
 Marketing, 2026-11-28: los ganchos del pan elegidos por Ezra entran en la tanda del 30-nov al 6-dic (se presenta el domingo 29), hacia PedidosYa. El goteo de anuncios espera que Ezra prenda pauta. Nueva fecha: 2026-12-06.
+
+Marketing, 2026-12-07: aún no se usaron. La semana se fue en volumen hacia PedidosYa (sabor y 20%, regla de Ezra del 1-dic: vender sabor, no proceso) y los Flow se gastaron en tomas de producto. Entran en la tanda del 8 al 14-dic. Nueva fecha: 2026-12-14.
