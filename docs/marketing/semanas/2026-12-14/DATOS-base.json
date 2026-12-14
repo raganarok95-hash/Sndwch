@@ -1,0 +1,34 @@
+{
+ "semana": "2026-12-14",
+ "prueba": false,
+ "pedidos": 0,
+ "clientesNuevos": 0,
+ "clientesQueVuelven": 0,
+ "ticketPromedio": null,
+ "enGrupo": 0,
+ "conPedidoFijo": 0,
+ "porOrigen": [
+  {
+   "origen": "directo",
+   "visitas": 1,
+   "pedidos": 0,
+   "nuevos": 0,
+   "conversion": 0
+  }
+ ],
+ "porHora": {},
+ "porDia": {},
+ "gastoDePauta": {},
+ "costoPorClienteNuevoMeta": null,
+ "herramientas": {
+  "nuevosPorReferido": 0,
+  "clientesQueLleganAlTercerPedido": 0,
+  "pctPedidosConBebida": null,
+  "pedidosConPremioDePuntos": 0,
+  "pctPedidosConCuenta": null,
+  "pctNuevosQueCreanCuenta": null,
+  "pctClientesDeLaSemanaConAvisos": null,
+  "canjesPorCodigo": {}
+ },
+ "generado": "2026-12-14T20:47:24.999Z"
+}
