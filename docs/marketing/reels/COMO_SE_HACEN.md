@@ -27,6 +27,8 @@ los sellos verificados, la semana trae al dueño la siguiente campaña antes de 
 | 7 · El sí | Ezra, con una tarjeta en el hilo | — | cuáles salen; se programan solo con su sí |
 
 ## Reglas fijas
+- **Realismo (Ezra, 2026-12-16: «se ven irreal»):** todo video realista sale de una foto aprobada y con el bloque fijo del
+  prompt, se pule con `scripts/videos/pulir-realismo.sh` y nunca va al revés ni en cámara lenta (`REALISMO.md`).
 - **Créditos:** video = créditos gratis del día (50). Veo 3.1 Lite, 10 por toma; nunca más de 50 en un día; **nunca
   se compran créditos ni se cambia el plan**. Las imágenes de Flow son gratis: se usan sin miedo.
 - **La laptop:** el paso 4 necesita la laptop prendida y Chrome abierto con la cuenta de Flow. Si está dormida, la
