@@ -7,7 +7,8 @@ Ezra, 2026-12-16: «Los videos realistas necesitan pulirse mucho más, igual com
 Desde hoy, todo video realista sigue `docs/marketing/reels/REALISMO.md`:
 - siempre desde una foto aprobada (Fotogramas), con el bloque fijo del prompt;
 - `scripts/videos/pulir-realismo.sh` antes de montar;
-- nunca al revés ni en cámara lenta.
+- nunca al revés ni en cámara lenta;
+- primero el queso: Philly y Tuna Melt alcanzan casi 4 veces más (REALISMO.md §4b), y la foto en la mano (`scripts/videos/foto-en-mano.py`) rinde igual que Flow sin defectos.
 
 Pendiente en Flow (cuando se prenda la laptop):
 - encargos `real-philly-corte`, `real-philly-mitad`, `real-tunamelt-separa` y `real-hoagie-oficina` (40 créditos);

@@ -87,12 +87,62 @@ Debajo va siempre la receta real de `docs/hechos/CARTA.md`, como en los encargos
 **Lo que no encontré:** un video de una sandwichería de 2026 con millones de vistas y su dato verificado. Los números
 de arriba son de creadores y de TikTok en general, no de Instagram en el Perú.
 
+## 4b · Lo que funciona en NUESTRA cuenta (Windsor, 24 publicaciones del 1-nov al 15-dic)
+
+Ezra, 2026-12-16: «verifica más qué videos funcionan más». Leído con Windsor (Instagram de @snd__wch conectado).
+
+| reel | alcance | se lo saltan en 3 s | mira en promedio |
+|---|---|---|---|
+| Philly, queso que se estira (Flow, 13-dic) | 131 | 66% | 3.6 s |
+| Tuna Melt, queso (Flow, 14-dic) | 130 | **58%** | 4.3 s |
+| Philly, foto con acercamiento (2-dic) | 128 | 68% | 4.8 s |
+| Italian Hoagie, capa por capa (3-dic) | 35 | 90% | 3.0 s |
+| Italian Hoagie, se cierra (Flow, 15-dic) | 35 | 75% | 3.1 s |
+| Classic Tuna, foto (20-nov) | 29 | 72% | 5.0 s |
+| Turkey (4-dic) | 17 | 65% | 7.3 s |
+
+**Lo que dice, con cuidado porque los números son chicos:**
+- **El queso fundido llega a casi 4 veces más cuentas.** Philly y Tuna Melt llegan a unas 130; Hoagie, Turkey y Classic
+  Tuna, a entre 17 y 35. Los videos van primero con queso.
+- **El Tuna Melt es el que menos se salta** en los primeros 3 s.
+- **La foto con acercamiento rinde igual que las tomas de Flow** (128 contra 130), y una foto no tiene defectos de IA.
+  Por eso existe `scripts/videos/foto-en-mano.py`.
+- **Todos se saltan demasiado:** entre 58% y 90%. La referencia de comida es que más de la mitad pase los 3 s
+  ([Creator House](https://creatorhouse.app/blog/instagram-reel-hooks-food-creators)). El primer segundo tiene que
+  mostrar el queso y la frase.
+- **Ningún reel se compartió (0 envíos).** «Mándaselo a…» todavía no funcionó en esta cuenta.
+- **Lo que más rindió de todo no fue un video:** la imagen «Faltan 3 días» (17-nov), con 505 vistas y alcance de 308.
+  La novedad con fecha mueve más que el producto solo.
+
+**De afuera** (estudios de agencias, con definiciones distintas; se toman como rango para probar):
+- Socialinsider, con 6 millones de reels de marcas: el rango que más alcanza va de 30 a 60 s
+  ([Bytecap](https://www.bytecap.io/research/best-instagram-reels-length)).
+- En comida, menos de 30 s tiene más vistas completas
+  ([Retensis](https://retensis.com/blog/instagram-reels-statistics-2026)).
+- En TikTok, menos de 15 s se comparte más (Revid).
+
+**Prueba que sigue:** el mismo video del Tuna Melt en 8 s y en 30 s.
+
+## 4c · La foto en la mano (el video que no puede verse falso)
+
+`python3 scripts/videos/foto-en-mano.py <foto> <salida.mp4> [--x] [--seg] [--zoom] [--capa]` convierte una foto
+aprobada en 8 s de celular, con tres cosas:
+- un acercamiento que empieza y frena suave, como una mano, no lineal como un zoom de computadora;
+- un vaivén chico y una inclinación mínima, a 30 cuadros;
+- el mismo pulido de color y grano que las tomas de Flow.
+
+La capa de texto sale de `scripts/videos/capa.mjs`.
+
 ## 5 · Lo hecho el 2026-12-16
 
 - **Se pulieron 3 tomas:** Turkey, Italian Hoagie y Classic Tuna. Están en
   `videos-volumen/2026-12-16-realismo/`, sin texto, para ponerles la frase de la semana.
+- **Segunda vuelta, el mismo día** (Ezra: «Mejora un poco más»):
+  - el pulido suma un suavizado entre cuadros, que quita el «hervor» de las texturas generadas;
+  - salen dos videos de queso desde fotos aprobadas: `tuna-melt-queso.mp4` y `philly-de-cerca.mp4`;
+  - «¿Cuál te toca hoy?» empieza ahora por el Tuna Melt y el Philly, que son lo que más alcanza.
 - **Un formato nuevo, «¿Cuál te toca hoy?»** (`scripts/videos/cual-te-toca.mjs`):
-  - tres cortes, cada uno con el nombre del sándwich;
+  - cinco cortes, cada uno con el nombre del sándwich;
   - un cierre con «Comenta el tuyo» y «Pídelo en PedidosYa»;
   - sin audio, porque en Instagram se le pone un sonido en tendencia;
   - **sin el 20%**, porque no está claro si la promo sigue esta semana.
@@ -109,4 +159,7 @@ de arriba son de creadores y de TikTok en general, no de Instagram en el Perú.
 
   Con eso salen 2 pruebas (96 créditos) de `real-philly-corte` y `real-tunamelt-separa`, sin esperar a la laptop. No se
   compra nada.
+- **Buscar en vidIQ los videos de comida en español que más rindieron este mes**, en Instagram y TikTok: las
+  publicaciones que superan muchas veces la mediana de su creador. Cuesta 5 créditos por búsqueda; con 2 búsquedas
+  (10 créditos) sale el patrón con números reales.
 - **Publicar:** nada sale sin su sí.
