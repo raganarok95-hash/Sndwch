@@ -27,7 +27,7 @@ const tmp = mkdtempSync(join(tmpdir(), 'cual-'));
 const capa = (cuerpo) => `<!doctype html><html><head><meta charset="utf-8"><style>${css}
 html,body{margin:0;width:1080px;height:1920px;background:transparent}
 .c{position:absolute;left:0;right:0;text-align:center}
-.p{display:inline-block;background:#fff;color:#111;font:800 72px/1.1 Archivo;padding:14px 30px;border-radius:14px}
+.p{display:inline-block;background:#fff;color:#111;font:800 88px/1.1 Archivo;padding:16px 34px;border-radius:16px}
 .n{display:inline-block;background:#111;color:#fff;font:400 96px/1 Anton;letter-spacing:.02em;padding:18px 34px;border-radius:12px}
 .f{display:inline-block;background:#fff;color:#111;font:800 84px/1.15 Archivo;padding:22px 36px;border-radius:16px}
 .s{display:inline-block;background:#111;color:#fff;font:800 50px/1 Archivo;padding:18px 30px;border-radius:999px;margin-top:26px}
