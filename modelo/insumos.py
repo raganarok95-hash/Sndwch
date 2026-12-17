@@ -194,6 +194,8 @@ QUESO_AMERICANO_KG = Insumo(64.41, KG, COTIZADO,
                             "queso americano fundido tajado Lunchitas 170 g S/10.95 (Tottus online)", "2026-09-30")
 QUESO_CHEDDAR_KG   = Insumo(52.94, KG, COTIZADO,
                             "queso cheddar fundido en tajadas Gloria 136 g S/7.20 (Tottus online)", "2026-09-30")
+QUESO_PROVOLONE_KG = Insumo(103.90, KG, COTIZADO,
+                            "queso provolone Milkunz al corte S/103.90 el kg (Plaza Vea y Metro online; Tottus Zanetti S/115.90, S/81.13 en oferta)", "2026-12-17")
 TAJADA_G = 17          # g por tajada: 170 g / 10 tajadas (Lunchitas), 136 g / 8 (Gloria)
 TAJADAS_POR_SANDWICH = (1, 2)   # 15CM / 30CM — igual que Subway (dueño 2026-09-30): 1 tajada por 15CM
 # Nombres del dueño (2026-09-30): PICKLES = pepinillo encurtido; PEPINILLO = pepino fresco en rodajas.
@@ -234,7 +236,7 @@ TODAS = {
     "PAN_FOCACCIA": PAN_FOCACCIA, "SALSA_PORCION": SALSA_PORCION,
     "QUESO_PORCION": QUESO_PORCION, "VEGETALES_KG": VEGETALES_KG, "CEBOLLA_KG": CEBOLLA_KG,
     "PIMIENTO_KG": PIMIENTO_KG, "RES_LAMINADA_KG": RES_LAMINADA_KG[0],
-    "QUESO_AMERICANO_KG": QUESO_AMERICANO_KG, "QUESO_CHEDDAR_KG": QUESO_CHEDDAR_KG,
+    "QUESO_AMERICANO_KG": QUESO_AMERICANO_KG, "QUESO_CHEDDAR_KG": QUESO_CHEDDAR_KG, "QUESO_PROVOLONE_KG": QUESO_PROVOLONE_KG,
     "PICKLES_KG": PICKLES_KG, "JALAPENO_KG": JALAPENO_KG, "PEPINILLO_KG": PEPINILLO_KG,
     "LECHUGA_KG": LECHUGA_KG, "TOMATE_KG": TOMATE_KG,
     **{f"ALBONDIGA_{i}": f for i, (_, _, f) in enumerate(ALBONDIGA_TANDA)},
