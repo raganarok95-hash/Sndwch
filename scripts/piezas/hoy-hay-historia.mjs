@@ -32,7 +32,8 @@ const hh = (h) => `${Math.floor(h)}:${String(Math.round((h % 1) * 60)).padStart(
 
 // Foto del día (propuesta 2026-11-29, espera el sí de Ezra): solo se usa si APROBADO.md tiene la línea «fotos: sí».
 // Rota por día entre las fotos de docs/marketing/hoy-hay/fotos/ cuyo sándwich está HOY en la lista (nunca uno agotado).
-const FOTOS = [['Philly', 'philly.jpg', 'center 75%'], ['Hoagie', 'hoagie.jpg'], ['Turkey', 'turkey.jpg']];
+// Sin el Philly desde el 17-dic: la foto lleva cheddar y pimiento y la receta cambió a provolone y cebolla dorada.
+const FOTOS = [['Hoagie', 'hoagie.jpg'], ['Turkey', 'turkey.jpg']];
 export function fotoDelDia(r) {
   const hay = FOTOS.filter(([n]) => r.hay.some((x) => x.nombre.includes(n)));
   if (!hay.length) return null;
