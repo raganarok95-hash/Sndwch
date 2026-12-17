@@ -207,14 +207,14 @@ Sale de `modelo/rentabilidad_por_parte.py` con los precios de la base (`catalog_
 
 | sándwich | 15CM: costo | % | 30CM: costo | % |
 |---|---|---|---|---|
-| PHILLY CHEESESTEAK | S/6.64 | 33.4% | S/11.98 | 38.8% |
+| PHILLY CHEESESTEAK | S/7.31 | 36.7% | S/13.32 | 43.1% |
 | MEATBALL MARINARA | S/6.03 | 30.3% | S/10.76 | 34.8% |
 | TURKEY | S/6.38 | 32.1% | S/11.48 | 37.1% |
 | TUNA MELT | S/6.45 | 32.4% | S/11.60 | 37.5% |
 | ITALIAN HOAGIE | S/6.67 | 33.5% | S/12.04 | 39.0% |
 | CLASSIC TUNA | S/5.55 | 27.9% | S/9.80 | 31.7% |
 
-Lo que todavía es estimado y mueve estos números: el provolone del PHILLY (sin precio cotizado todavía: se calcula con el del queso americano), el rendimiento de la res laminada (0.70, sin
+Lo que todavía es estimado y mueve estos números: el provolone del PHILLY (precio online del 2026-12-17: confírmalo en Trujillo al comprar), el rendimiento de la res laminada (0.70, sin
 medir), el peso de la albóndiga cocida, las salsas, y los tres fiambres del
 ITALIAN HOAGIE (precios online de Makro: confírmalos en Makro Trujillo).
 
