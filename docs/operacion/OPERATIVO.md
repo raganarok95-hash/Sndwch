@@ -53,9 +53,9 @@ Cada tanda, con lo que hay que tener a mano para hacerla. La tanda **de apertura
 | **SPICY MAYO** y **PICANTE MIEL** (menú secreto) | ~17 porciones | mayonesa, ají limo o rocoto, miel, vinagres, hojuelas de ají (receta en el panel) | cuando se acaben |
 | **BEBIDAS** (1 L de cada una) | 2 botellas de 500 ml | **THE BLOOM:** 16 g flor de jamaica, 3 g canela, 5 g cáscara de naranja · **COLD BREW // TEA:** 26 g té negro a granel · **THE COOL:** 13 g hierba luisa, 10 g menta, 25 ml limón · todas: agua de bidón, solución de sucralosa pura al 2% y de sal al 10% | Bloom y Cool duran 7 días; Cold Brew, 5 |
 | **LEMON TEA** y **THE CHAI** (solo web: no están en PedidosYa, 29-nov) | 2 botellas de 500 ml por litro | receta en el panel (D10 y D09): el LEMON TEA sale de la tanda del COLD BREW TEA (más té negro y limón); THE CHAI con filtrantes de chai | se preparan solo si entra un pedido por la web |
-| **Vegetales del día** (por cada 10 sándwiches con verdura) | — | tomate 350 g · lechuga 210 g · cebolla morada 70 g · pimiento verde 70 g (y 70 g más de pimiento por cada 10 PHILLY); el TURKEY ya no lleva pimiento (dueño, 2026-11-23): 7 g menos por cada 15CM | 2 veces por semana |
+| **Vegetales del día** (por cada 10 sándwiches con verdura) | — | tomate 350 g · lechuga 210 g · cebolla morada 70 g · pimiento verde 70 g; el TURKEY ya no lleva pimiento (dueño, 2026-11-23): 7 g menos por cada 15CM; el PHILLY tampoco (dueño, 2026-12-17): el pimiento queda solo para el ITALIAN HOAGIE | 2 veces por semana |
 | **Pan sub** (con calor, solo el del día afuera: 20-nov) | 2 porciones 15CM por pan | 12 panes para abrir; frío del todo, cortado en mitades, envuelto de a 2 y congelado el mismo día (hasta 3 meses); sin refri; se regenera del congelador al horno a 177 °C (King Arthur) | según el proveedor (sección 4) |
-| **Quesos** | cheddar: 8 tajadas por paquete · americano: 10 | 2 paquetes de cheddar y 1 de americano para abrir | cuando quede 1 paquete |
+| **Quesos** | provolone tajado (PHILLY, desde 2026-12-17): 1 tajada en 15CM, 2 en 30CM · cheddar (solo TUNA MELT): 8 tajadas por paquete · americano: 10 | 1 paquete de provolone, 1 de cheddar y 1 de americano | cuando quede 1 paquete |
 | **Empaque** | por pedido | bolsa kraft lisa, papel manteca, sticker de cierre, servilletas | cuando queden 30 de cada uno |
 
 ---
@@ -125,6 +125,7 @@ Tottus, Plaza Vea) se compra el mismo día.
 | jamón ahumado, salame y pepperoni tajados | ~S/32.38 el kilo (ponderado) | precio online de Makro: confirmar en Trujillo | Makro | se compra al día |
 | pan sub | S/2 la unidad | cotizado (22-ago) | panadero del dueño | **falta** |
 | queso cheddar tajado | S/7.20 el paquete de 136 g | precio online de Tottus | — | se compra al día |
+| queso provolone tajado | SIN COTIZAR: Plaza Vea lista «Queso provolone Chugur» pero no muestra precio sin dirección | — | Plaza Vea, Makro o Tottus | se compra al día |
 | queso americano tajado | S/10.95 el paquete de 170 g | precio online de Tottus | — | se compra al día |
 | parmesano | S/32.90 los 454 g | precio online de Tottus | — | se compra al día |
 | tomate pelado en lata Mutti 400 g | S/4.99 la lata | elegido por el dueño (2026-11-05), Makro web | Makro | se compra al día |
