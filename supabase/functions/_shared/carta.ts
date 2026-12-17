@@ -56,7 +56,7 @@ export type Vegetal = {
   picante?: boolean;
 };
 
-export type Queso = { id: string; nombre: string; desc: string };
+export type Queso = { id: string; nombre: string; desc: string; soloEnSignature?: boolean };
 
 export type Salsa = {
   id: string;
@@ -172,6 +172,8 @@ export const CARTA: Carta = {
   quesos: [
     { id: "C01", nombre: "Americano", desc: "Se funde parejo y cubre todo, de borde a borde." },
     { id: "C02", nombre: "Cheddar", desc: "Curado y salado. No se pierde debajo de la carne." },
+    // 2026-12-17 (dueño): «Chau cheddar, entrará queso provolone hay que hacer todo como la receta original». Solo PHILLY.
+    { id: "C03", nombre: "Provolone", desc: "Suave y cremoso: se funde entre la carne y la amarra.", soloEnSignature: true },
   ],
   salsas: [
     { id: "S02", nombre: "Spicy", sabor: "Mayo", desc: "Cremosa al entrar. El calor llega después, y se queda.", picante: true, soloSecreto: true },
@@ -195,8 +197,8 @@ export const CARTA: Carta = {
   // Orden de la carta v4: la estrella primero (Philly, la mayor contribución por unidad), y
   // después alternando lo caliente y lo frío para que la carta no se lea como dos bloques.
   signatures: [
-    { id: "SIG09", nombre: "Philly Cheesesteak", tipo: "Signature", orden: 1, estrella: true, pan: "B01", prot: "P09", vegetales: ["T10", "T06"], salsas: [], p15: 19.9, p30: 30.9, queso: "C02", foto: "img/sig09.jpg", fotoVertical: "img/sig09_v.webp",
-      pitch: "El clásico de Filadelfia, sin atajos: res laminada que se saltea en el momento con cebolla y pimiento, y cheddar que se funde encima hasta amarrarlo todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio." },
+    { id: "SIG09", nombre: "Philly Cheesesteak", tipo: "Signature", orden: 1, estrella: true, pan: "B01", prot: "P09", vegetales: ["T10"], salsas: [], p15: 19.9, p30: 30.9, queso: "C03", foto: "img/sig09.jpg", fotoVertical: "img/sig09_v.webp",
+      pitch: "El clásico de Filadelfia: res en láminas finas, bien dorada, con cebolla dorada y provolone fundido que lo amarra todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio." },
     { id: "SIG02", nombre: "Meatball Marinara", tipo: "Signature", orden: 2, pan: "B01", prot: "P06", vegetales: [], salsas: [], p15: 19.9, p30: 30.9, queso: "C01", foto: "img/sig02.jpg", fotoVertical: "img/sig02_v.webp",
       // Pausado con su albóndiga (dueño, 2026-11-17). Vuelve: no se borra.
       pausado: true,

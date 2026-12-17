@@ -362,7 +362,7 @@ function sOBuild(){
     // QUESO. Chico porque la decisión es chica; «sin queso» es una respuesta legítima a la vista.
     cuerpo=BYO_PREGUNTA('¿Con queso?','Va incluido, no cuesta nada.')
       +'<div class="piezas">'
-      +CHEESE.map(function(c){
+      +CHEESE.filter(function(c:any){return!c.sigOnly;}).map(function(c:any){
         return BYO_PIEZA({t:c.l,s:c.d,sel:cheese===c.id,fn:"cheese=cheese==='"+c.id+"'?null:'"+c.id+"';render()"});
       }).join('')
       +BYO_PIEZA({t:'Sin queso',sel:cheese===null&&byoStep>=3,fn:"cheese=null;render()"})

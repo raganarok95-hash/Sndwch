@@ -9,8 +9,8 @@ Todo en soles. 15CM y 30CM son los dos tamaños. «Doble» es lo que suma pedir 
 
 ### Philly Cheesesteak ★ (la estrella: la que más deja por unidad)
 - **Precio:** 15CM S/19.90 · 30CM S/30.90 · doble proteína +S/7 / +S/13.90
-- **Receta:** pan Classic // White · Res // Laminada · vegetales: Cebolla // Salteada, Pimiento // Verde · salsas: — · queso: Cheddar
-- **Cómo se vende:** El clásico de Filadelfia, sin atajos: res laminada que se saltea en el momento con cebolla y pimiento, y cheddar que se funde encima hasta amarrarlo todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio.
+- **Receta:** pan Classic // White · Res // Laminada · vegetales: Cebolla // Salteada · salsas: — · queso: Provolone
+- **Cómo se vende:** El clásico de Filadelfia: res en láminas finas, bien dorada, con cebolla dorada y provolone fundido que lo amarra todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio.
 
 ### Meatball Marinara (PAUSADO: no se vende por ahora, vuelve)
 - **Precio:** 15CM S/19.90 · 30CM S/30.90 · doble proteína +S/6.90 / +S/13.90
@@ -60,7 +60,7 @@ Proteínas que existen pero NO se eligen acá: Pollo // Cajun (solo menú secret
 
 **Vegetales:** Tomate // Fresco — En rodajas gruesas, cortado el mismo día. · Cebolla // Morada juliana — En pluma fina y cruda. Dulce al entrar, con filo al final. · Jalapeño // Encurtido — Picor limpio y corto, del que no tapa lo demás. · Pickles // Encurtidos — Pepinillo encurtido en rodajas: ácido y crocante. · Pepinillo // Fresco — En rodajas finas, frío. Agua y crujido. · Pimiento // Verde — Fresco, en tiras finas. Crujiente, con su punto amargo. · Lechuga // Fresca — En tiras y fría. Es lo que hace crujir los bordes.
 
-**Quesos:** Americano — Se funde parejo y cubre todo, de borde a borde. · Cheddar — Curado y salado. No se pierde debajo de la carne.
+**Quesos:** Americano — Se funde parejo y cubre todo, de borde a borde. · Cheddar — Curado y salado. No se pierde debajo de la carne. · Provolone — Suave y cremoso: se funde entre la carne y la amarra.
 
 **Salsas:** Mayonesa // Americana — La clásica: cremosa y suave. Va con todo. · Mayonesa // Light — La misma mayonesa, en su versión ligera. · Ketchup // Americano — Tomate, dulce y ácido a la vez. · Honey // Mustard — Miel y mostaza suave. Dulce que corta, no que empalaga. · Oil & Vinegar // Classic — Aceite de oliva y vinagre. Lo que vuelve italiano a un sándwich. · Chimichurri // Piña y Ají (picante) — Piña asada y ají. Dulce y ahumada de entrada, con picor al final.
 
@@ -91,7 +91,7 @@ frase de «Cómo se vende». Si en el portal redondeas, se anota en `docs/PENDIE
 
 | Signature | app 15CM | app 30CM | descripción |
 |---|---|---|---|
-| Philly Cheesesteak | S/21.89 | S/33.99 | 15 cm · 85 g de res laminada (30 cm: 170 g). El clásico de Filadelfia, sin atajos: res laminada que se saltea en el momento con cebolla y pimiento, y cheddar que se funde encima hasta amarrarlo todo. |
+| Philly Cheesesteak | S/21.89 | S/33.99 | 15 cm · 85 g de res laminada (30 cm: 170 g). El clásico de Filadelfia: res en láminas finas, bien dorada, con cebolla dorada y provolone fundido que lo amarra todo. |
 | Meatball Marinara | S/21.89 | S/33.99 | 15 cm · 85 g de albóndiga marinara (30 cm: 170 g). Albóndigas cocidas en su propia marinara, queso americano derretido hasta el borde y un pan que aguanta todo el jugo. |
 | Turkey | S/21.89 | S/33.99 | 15 cm · 85 g de pavo laminado (30 cm: 170 g). Pavo en lonjas finas, puestas en pliegues, con lechuga, tomate y cebolla bien frescos, y un toque de aceite y vinagre que lo despierta. |
 | Tuna Melt | S/21.89 | S/33.99 | 15 cm · 85 g de atún house (30 cm: 170 g). Atún en lascas gruesas con mayonesa y pimienta blanca, bajo una capa de cheddar fundido que se estira al primer mordisco. |
