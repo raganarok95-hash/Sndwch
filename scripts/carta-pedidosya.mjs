@@ -31,7 +31,10 @@ const app = (n) => Math.round(n * (1 + RECARGO_APPS) * 100) / 100;
 const arg = (k) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1].split(',').map(Number) : null; };
 // PRECIO APROBADO (Ezra, 2026-11-12, tarde: «quisiera algo alrededor de 20 soles»; eligió 20.90/32.90): PedidosYa cobra 30% por pedido más
 // S/50 al mes, así que su carta deja de seguir el web + 10% y va con precio fijo.
-const PEDIDOSYA = { precios: [20.9, 32.9], bebidas: [6.9, 5.9, 6.9] };
+// 15CM A S/19.90 (Ezra, 2026-12-17, aprobó «bajar el 15CM en PedidosYa de S/20.90 a S/19.90, el mismo
+// precio que en la web»): entra en la banda de la competencia (S/15.90–19.90). El 30CM sigue en S/32.90.
+// El combo baja solo a S/25.80 por la fórmula de abajo (15CM + bebida más cara − comboPorPar).
+const PEDIDOSYA = { precios: [19.9, 32.9], bebidas: [6.9, 5.9, 6.9] };
 const FIJO = arg('--precios') ?? PEDIDOSYA.precios, BEB = arg('--bebidas') ?? PEDIDOSYA.bebidas;
 const sol = (n) => `S/ ${n.toFixed(2)}`;
 const por = (xs) => Object.fromEntries(xs.map((x) => [x.id, x]));
@@ -69,7 +72,10 @@ const BEBIDAS_NUEVAS = [
 const bebMaxCombo = Math.max(...bebidas.map((b) => b.precio)); // el combo se calcula con las tres de siempre
 bebidas.push(...BEBIDAS_NUEVAS);
 const CON_COMBOS = !process.argv.includes('--sin-combos');
-const combos = CON_COMBOS ? sigs.map((s) => ({ nombre: `COMBO ${s.nombre}`, precio: Math.round((s.p15 + bebMaxCombo - REGLAS.comboPorPar) * 100) / 100 })) : [];
+// COMBO PHILLY PRIMERO (Ezra, 2026-12-17): va arriba de la carta y con «15 cm · 85 g de proteína» en el
+// nombre visible, porque la tarjeta de PedidosYa solo muestra nombre y precio.
+const DESTACADO = 'PHILLY CHEESESTEAK';
+const combos = CON_COMBOS ? sigs.map((s) => ({ base: s.nombre, nombre: s.nombre === DESTACADO ? `COMBO ${s.nombre} · 15 cm · ${PORCION_PROTEINA_G.p15} g de proteína` : `COMBO ${s.nombre}`, precio: Math.round((s.p15 + bebMaxCombo - REGLAS.comboPorPar) * 100) / 100 })).sort((a, b) => (b.base === DESTACADO) - (a.base === DESTACADO)) : [];
 const panes = [...new Set(sigs.map((s) => s.pan))];
 
 const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -111,15 +117,15 @@ footer{margin-top:auto;border-top:2px solid var(--verde);padding-top:3mm;font-fa
 </style></head><body><div class="hoja">
 <header><div class="logo">SND<span class="wm-mark"><i></i><i></i></span>WCH</div>
 <div class="cab">Carta · Trujillo<br>${n0} productos · precios en soles</div></header>
+${combos.length ? `<h2>COMBOS <span class="tam"><span></span><span>15CM + BEBIDA</span></span></h2>
+<p class="nota">Un Signature de 15CM y la bebida de 500 ml que quieras · ahorras desde S/ ${REGLAS.comboPorPar.toFixed(2)}</p>
+<div class="grid">${combos.map((c) => `<div class="item"><div class="fila"><i class="n">${++n}</i><div class="nom chico">${esc(c.nombre)}</div></div><div class="pr">${sol(c.precio)}</div></div>`).join('\n')}</div>` : ''}
 <h2>SIGNATURES 15CM <span class="tam"><span></span><span>${PORCION_PROTEINA_G.p15} G DE PROTEÍNA</span></span></h2>
 <p class="nota">Todos en pan ${esc(panes.join(' · '))}</p>
 ${sigs.map((s) => `<div class="item"><div class="fila"><i class="n">${++n}</i><div><div class="nom">${esc(s.nombre)} 15CM</div><p class="fr">${esc(s.frase)}</p><p class="ll">Lleva: ${esc(s.lleva.join(' · '))}.</p></div></div>
 <div class="pr">${sol(s.p15)}</div></div>`).join('\n')}
 <h2>SIGNATURES 30CM <span class="tam"><span></span><span>${PORCION_PROTEINA_G.p30} G DE PROTEÍNA · EL MISMO ARMADO</span></span></h2>
 <div class="grid">${sigs.map((s) => `<div class="item"><div class="fila"><i class="n">${++n}</i><div class="nom chico">${esc(s.nombre)} 30CM</div></div><div class="pr">${sol(s.p30)}</div></div>`).join('\n')}</div>
-${combos.length ? `<h2>COMBOS <span class="tam"><span></span><span>15CM + BEBIDA</span></span></h2>
-<p class="nota">Un Signature de 15CM y la bebida de 500 ml que quieras · ahorras desde S/ ${REGLAS.comboPorPar.toFixed(2)}</p>
-<div class="grid">${combos.map((c) => `<div class="item"><div class="fila"><i class="n">${++n}</i><div class="nom chico">${esc(c.nombre)}</div></div><div class="pr">${sol(c.precio)}</div></div>`).join('\n')}</div>` : ''}
 <h2>BEBIDAS <span class="tam"><span></span><span>500 ML</span></span></h2>
 <div class="grid">${bebidas.map((b) => `<div class="item"><div class="fila"><i class="n">${++n}</i><div><div class="nom chico">${marca(b.nombre)}</div><p class="ll">${esc(b.desc)}</p></div></div>
 <div class="pr">${sol(b.precio)}</div></div>`).join('\n')}</div>
@@ -128,11 +134,15 @@ ${combos.length ? `<h2>COMBOS <span class="tam"><span></span><span>15CM + BEBIDA
 writeFileSync(join(OUT, 'carta.html'), html);
 
 const csv = [['categoria', 'producto', 'descripcion', 'precio'].join(';')];
+for (const c of combos) csv.push(['Combos', c.nombre, `${c.base} de 15CM y una bebida de 500 ml a elección (${bebidas.map((b) => b.nombre).join(', ')}).`, c.precio.toFixed(2)].join(';'));
 for (const s of sigs) for (const [t, p] of [['15CM', s.p15], ['30CM', s.p30]])
   csv.push(['Signatures', `${s.nombre} ${t}`, `${t} · ${t === '15CM' ? PORCION_PROTEINA_G.p15 : PORCION_PROTEINA_G.p30} g de proteína. ${s.frase} Lleva: ${s.lleva.join(', ')}.`, p.toFixed(2)].join(';'));
-for (const c of combos) csv.push(['Combos', c.nombre, `${c.nombre.replace('COMBO ', '')} de 15CM y una bebida de 500 ml a elección (${bebidas.map((b) => b.nombre).join(', ')}).`, c.precio.toFixed(2)].join(';'));
 for (const b of bebidas) csv.push(['Bebidas', `${b.nombre} 500 ML`, b.desc, b.precio.toFixed(2)].join(';'));
 writeFileSync(join(OUT, 'carta.csv'), '﻿' + csv.join('\n') + '\n');
+// La tienda lleva «sándwich» en los nombres (Ezra, 2026-11-26/27): misma carta, con la categoría
+// «Sándwiches» y «Sándwich » delante de cada Signature.
+const conSandwich = csv.map((l) => l.startsWith('Signatures;') ? l.replace(/^Signatures;/, 'Sándwiches;Sándwich ') : l);
+writeFileSync(join(OUT, 'carta-con-sandwich.csv'), '﻿' + conSandwich.join('\n') + '\n');
 
 const i = process.argv.indexOf('--pdf');
 if (i > 0) {
