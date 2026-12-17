@@ -26,7 +26,7 @@ Salsa: 14 g en 15CM y 28 g en 30CM.
 
 | sándwich | pan | queso | proteína | vegetales | salsa | ¿va caliente? |
 |---|---|---|---|---|---|---|
-| **PHILLY CHEESESTEAK** | CLASSIC // WHITE | CHEDDAR | RES // LAMINADA | CEBOLLA // SALTEADA + PIMIENTO // VERDE | ninguna | sí |
+| **PHILLY CHEESESTEAK** | CLASSIC // WHITE | PROVOLONE | RES // LAMINADA | CEBOLLA // SALTEADA (sin pimiento desde el 2026-12-17) | ninguna | sí |
 | **MEATBALL MARINARA** | CLASSIC // WHITE, tostado | AMERICANO | ALBÓNDIGA // MARINARA | ninguno | ninguna | sí |
 | **TURKEY** | CLASSIC // WHITE | no lleva | PAVO // LAMINADO | lechuga, tomate, cebolla morada (sin pimiento desde el 2026-11-23) | OIL & VINEGAR | no |
 | **TUNA MELT** | CLASSIC // WHITE | CHEDDAR | ATÚN // HOUSE | ninguno | ninguna | sí (solo el queso) |
@@ -47,6 +47,10 @@ porciones. La tanda grande de cada receta está abajo; la de apertura, al lado.
 
 ### RES // LAMINADA — para el PHILLY CHEESESTEAK
 
+**Receta clásica de Filadelfia (Ezra, 2026-12-17: «Chau cheddar, entrará queso provolone hay que hacer
+todo como la receta original»):** res laminada fina, cebolla dorada, provolone fundido y pan suave.
+Nada más: ni pimiento ni salsa.
+
 **Compra:** aguja de res (S/25 el kilo, precio del dueño del 2026-09-30).
 **Tanda grande:** 5 kg comprados → ~4.6 kg limpios → **40 porciones de 115 g crudos**.
 **Tanda de apertura:** 1 kg comprado → **8 porciones**.
@@ -64,11 +68,12 @@ Al pedido (3 min):
 2. La porción extendida en **una sola capa**. Sal y pimienta encima. **No la muevas el primer
    minuto:** ese dorado es el sabor del Philly.
 3. A los 2 min voltea y **pícala con el canto de la espátula**. Si quedó jugo en la sartén, déjalo
-   a un lado: no va al pan. Suma la cebolla salteada (40 g; 80 g en 30CM) y
-   el pimiento verde (7 g; 14 g en 30CM).
-4. Junta todo en la forma del pan, el cheddar encima y espera a que se funda (1 min). **Mézclalo
-   con la carne** para que el queso la amarre y no se caiga en la moto.
-5. Pásalo al pan con la espátula.
+   a un lado: no va al pan. Suma la cebolla salteada (40 g; 80 g en 30CM). **Sin pimiento.**
+4. Junta todo en la forma del pan y pon el **provolone encima** (1 tajada en 15CM, 2 en 30CM).
+   Espera a que se funda (1 min). **Mézclalo con la carne** para que el queso la amarre y no se
+   caiga en la moto.
+5. Abre el pan y ponlo boca abajo encima de la carne. Mete la espátula por debajo y voltea todo
+   junto: así el pan se queda con el jugo y el queso.
 
 - **Nunca más de dos porciones a la vez** en la sartén: se enfría y la carne hierve en su jugo.
 - **La primera tanda, pesa lo que sale salteado.** Si 115 g crudos no dan ~85 g, avisa: hay que
@@ -202,14 +207,14 @@ Sale de `modelo/rentabilidad_por_parte.py` con los precios de la base (`catalog_
 
 | sándwich | 15CM: costo | % | 30CM: costo | % |
 |---|---|---|---|---|
-| PHILLY CHEESESTEAK | S/6.48 | 32.5% | S/11.65 | 37.7% |
+| PHILLY CHEESESTEAK | S/6.64 | 33.4% | S/11.98 | 38.8% |
 | MEATBALL MARINARA | S/6.03 | 30.3% | S/10.76 | 34.8% |
 | TURKEY | S/6.38 | 32.1% | S/11.48 | 37.1% |
 | TUNA MELT | S/6.45 | 32.4% | S/11.60 | 37.5% |
 | ITALIAN HOAGIE | S/6.67 | 33.5% | S/12.04 | 39.0% |
 | CLASSIC TUNA | S/5.55 | 27.9% | S/9.80 | 31.7% |
 
-Lo que todavía es estimado y mueve estos números: el rendimiento de la res laminada (0.70, sin
+Lo que todavía es estimado y mueve estos números: el provolone del PHILLY (sin precio cotizado todavía: se calcula con el del queso americano), el rendimiento de la res laminada (0.70, sin
 medir), el peso de la albóndiga cocida, las salsas, y los tres fiambres del
 ITALIAN HOAGIE (precios online de Makro: confírmalos en Makro Trujillo).
 

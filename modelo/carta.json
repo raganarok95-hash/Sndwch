@@ -195,6 +195,12 @@
       "id": "C02",
       "nombre": "Cheddar",
       "desc": "Curado y salado. No se pierde debajo de la carne."
+    },
+    {
+      "id": "C03",
+      "nombre": "Provolone",
+      "desc": "Suave y cremoso: se funde entre la carne y la amarra.",
+      "soloEnSignature": true
     }
   ],
   "salsas": [
@@ -291,16 +297,15 @@
       "pan": "B01",
       "prot": "P09",
       "vegetales": [
-        "T10",
-        "T06"
+        "T10"
       ],
       "salsas": [],
       "p15": 19.9,
       "p30": 30.9,
-      "queso": "C02",
+      "queso": "C03",
       "foto": "img/sig09.jpg",
       "fotoVertical": "img/sig09_v.webp",
-      "pitch": "El clásico de Filadelfia, sin atajos: res laminada que se saltea en el momento con cebolla y pimiento, y cheddar que se funde encima hasta amarrarlo todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio."
+      "pitch": "El clásico de Filadelfia: res en láminas finas, bien dorada, con cebolla dorada y provolone fundido que lo amarra todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio."
     },
     {
       "id": "SIG02",

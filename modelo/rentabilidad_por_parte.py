@@ -59,6 +59,7 @@ EMPAQUE = _I.EMPAQUE_CONSERVADOR.valor      # [CONSERVADOR] hasta que cierren st
 SALSA   = (0.266, 0.532) # por porción, 15CM / 30CM
 # Quesos al estilo Subway (dueño 2026-09-30): americano y cheddar, 2 tajadas por sándwich. El
 # código de queso de la carta decide cuál: C02 es cheddar; los demás pasan a americano.
+# C03 (provolone, solo PHILLY desde 2026-12-17) usa el precio del americano hasta tener su cotización.
 QUESO_POR = {"C02": _I.queso_porcion(_I.QUESO_CHEDDAR_KG)}
 QUESO_AMER = _I.queso_porcion(_I.QUESO_AMERICANO_KG)
 QUESO   = tuple((a + c) / 2 for a, c in zip(QUESO_AMER, QUESO_POR["C02"]))   # promedio, para el armador

@@ -2105,7 +2105,9 @@ body.kb-open #app{padding-bottom:0}
     ],
     quesos: [
       { id: "C01", nombre: "Americano", desc: "Se funde parejo y cubre todo, de borde a borde." },
-      { id: "C02", nombre: "Cheddar", desc: "Curado y salado. No se pierde debajo de la carne." }
+      { id: "C02", nombre: "Cheddar", desc: "Curado y salado. No se pierde debajo de la carne." },
+      // 2026-12-17 (dueño): «Chau cheddar, entrará queso provolone hay que hacer todo como la receta original». Solo PHILLY.
+      { id: "C03", nombre: "Provolone", desc: "Suave y cremoso: se funde entre la carne y la amarra.", soloEnSignature: true }
     ],
     salsas: [
       { id: "S02", nombre: "Spicy", sabor: "Mayo", desc: "Cremosa al entrar. El calor llega después, y se queda.", picante: true, soloSecreto: true },
@@ -2137,14 +2139,14 @@ body.kb-open #app{padding-bottom:0}
         estrella: true,
         pan: "B01",
         prot: "P09",
-        vegetales: ["T10", "T06"],
+        vegetales: ["T10"],
         salsas: [],
         p15: 19.9,
         p30: 30.9,
-        queso: "C02",
+        queso: "C03",
         foto: "img/sig09.jpg",
         fotoVertical: "img/sig09_v.webp",
-        pitch: "El clásico de Filadelfia, sin atajos: res laminada que se saltea en el momento con cebolla y pimiento, y cheddar que se funde encima hasta amarrarlo todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio."
+        pitch: "El clásico de Filadelfia: res en láminas finas, bien dorada, con cebolla dorada y provolone fundido que lo amarra todo. Tan jugoso que no lleva salsa. Es el que pides cuando el hambre va en serio."
       },
       {
         id: "SIG02",
@@ -2289,7 +2291,7 @@ body.kb-open #app{padding-bottom:0}
         ...x2.soloEnSignature ? { sigOnly: true } : {},
         ...x2.picante ? { spicy: true } : {}
       })),
-      CHEESE: c2.quesos.map((x2) => ({ id: x2.id, l: x2.nombre, s: "", d: x2.desc })),
+      CHEESE: c2.quesos.map((x2) => ({ id: x2.id, l: x2.nombre, s: "", d: x2.desc, ...x2.soloEnSignature ? { sigOnly: true } : {} })),
       SAUCES: c2.salsas.map((x2) => ({
         id: x2.id,
         l: x2.nombre,
@@ -4559,7 +4561,7 @@ var pollTimer = null, lastPollCount = 0, pollFailing = false;
 // teléfono?". Sin esto, un shell viejo pegado en caché y un bug real de código se ven
 // idénticos desde afuera, y no hay forma de distinguirlos sin tener el dispositivo en la
 // mano. Se pinta al pie del home, en gris tenue.
-var APP_BUILD = '18422744ad';
+var APP_BUILD = '4572fa7168';
 var isOffline = !navigator.onLine;
 // El service worker sirve el shell desde caché (stale-while-revalidate) para que la app
 // abra al instante; cuando detecta que en el servidor hay una versión distinta avisa por
@@ -8461,7 +8463,7 @@ function sOBuild() {
         // QUESO. Chico porque la decisión es chica; «sin queso» es una respuesta legítima a la vista.
         cuerpo = BYO_PREGUNTA('¿Con queso?', 'Va incluido, no cuesta nada.')
             + '<div class="piezas">'
-            + CHEESE.map(function (c) {
+            + CHEESE.filter(function (c) { return !c.sigOnly; }).map(function (c) {
                 return BYO_PIEZA({ t: c.l, s: c.d, sel: cheese === c.id, fn: "cheese=cheese==='" + c.id + "'?null:'" + c.id + "';render()" });
             }).join('')
             + BYO_PIEZA({ t: 'Sin queso', sel: cheese === null && byoStep >= 3, fn: "cheese=null;render()" })

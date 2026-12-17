@@ -27,7 +27,7 @@ export function cartaVieja(c: Carta = CARTA) {
       ...(x.soloEnSignature ? { sigOnly: true } : {}),
       ...(x.picante ? { spicy: true } : {}),
     })),
-    CHEESE: c.quesos.map((x) => ({ id: x.id, l: x.nombre, s: '', d: x.desc })),
+    CHEESE: c.quesos.map((x) => ({ id: x.id, l: x.nombre, s: '', d: x.desc, ...(x.soloEnSignature ? { sigOnly: true } : {}) })),
     SAUCES: c.salsas.map((x) => ({
       id: x.id, l: x.nombre, s: x.sabor, d: x.desc,
       ...(x.picante ? { spicy: true } : {}),
