@@ -119,7 +119,7 @@ dueño), igual que las seis de proteínas.
 
 | archivo | producto | Adobe Stock | recorte aplicado al original |
 |---|---|---|---|
-| `sig09.jpg` | **Philly Cheesesteak** (SIG09) | `1877200591` (6720×4480) | (60, 430)-(3700, 4180) — **deja fuera las papas fritas de la derecha** |
+| `sig09.jpg` | **Philly Cheesesteak** (SIG09) | `1877200591` (6720×4480) | (60, 430)-(3700, 4180) — **deja fuera las papas fritas de la derecha** · **2026-12-20: ya NO es fiel.** Desde el 2026-12-17 el Philly lleva provolone y no pimiento; el queso blanco calza, pero la foto muestra pimiento verde. Se queda solo hasta que haya foto propia (ver docs/entregas/app/2026-12-17-carta-sig09.md) |
 | `sig11.jpg` | **Italian Hoagie** (SIG11) — jamón y salame doblados, queso, lechuga y tomate (2026-11-11, Ezra eligió «A»: la anterior solo mostraba jamón) | `280513785` (5760×3840) | (2389, 1126)-(5760, 3412) — fuera el bowl de ensalada y los tomates |
 
 Las dos se guardan reescaladas a 1600 px, como las de proteína, y salen a 1050×708 tratadas
@@ -177,7 +177,7 @@ a 2400 px:
 
 | archivo | producto | Adobe Stock | recorte aplicado al original | cómo se compone |
 |---|---|---|---|---|
-| `sig09_v.jpg` | **Philly Cheesesteak** (SIG09) | `394767354` (1571×2356 a 2400) | ancho completo, desde y=300, alto 2014 (ratio 0.78) | a sangre |
+| `sig09_v.jpg` | **Philly Cheesesteak** (SIG09) | `394767354` (1571×2356 a 2400) | ancho completo, desde y=300, alto 2014 (ratio 0.78) | a sangre · **2026-12-20: mismo problema que `sig09.jpg`, se ve pimiento verde que el Philly ya no lleva** |
 | `sig02_v.jpg` | **Meatball Marinara** (SIG02) | `434960991` (1571×2356 a 2400) | ancho completo, desde y=300, alto 2014 | a sangre |
 | ~~`sig10_v.jpg`~~ | **Turkey** (SIG10) | ~~`284405872`~~ | **retirada el 2026-10-16**: era una baguette enharinada con pepino y queso (la receta no lleva ninguno de los dos). Desde ese día la vertical del Turkey se compone con `sig10.jpg` entera, como la del Hoagie | — |
 
