@@ -10,6 +10,13 @@
  "porOrigen": [
   {
    "origen": "directo",
+   "visitas": 42,
+   "pedidos": 0,
+   "nuevos": 0,
+   "conversion": 0
+  },
+  {
+   "origen": "meta-carta",
    "visitas": 1,
    "pedidos": 0,
    "nuevos": 0,
@@ -30,5 +37,5 @@
   "pctClientesDeLaSemanaConAvisos": null,
   "canjesPorCodigo": {}
  },
- "generado": "2026-12-14T20:47:24.999Z"
+ "generado": "2026-12-21T11:45:37.617Z"
 }
