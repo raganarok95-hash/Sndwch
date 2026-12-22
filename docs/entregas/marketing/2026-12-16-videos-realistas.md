@@ -1,6 +1,6 @@
 de: ezra
 para: marketing
-estado: abierta
+estado: pausada
 para-cuando: 2026-12-21
 ---
 Ezra, 2026-12-16: «Los videos realistas necesitan pulirse mucho más, igual como se ven se cogen irreal, mejóralos. Haz más videos distintos. Revisa virales».
@@ -20,3 +20,5 @@ No vuelven a salir:
 - el de bebidas con personas generadas.
 
 Al terminar, cambia «estado: abierta» por «estado: hecha» y una línea de qué hiciste.
+
+Marketing, 2026-12-22: pausada. Faltan las tomas realistas en Flow. Desde el 17-dic el Chrome de la laptop de Ezra quedó fuera de su cuenta de Google y la extensión no está conectada; ya se le avisó por el coordinador. Se retoma el día que Ezra entre a flow.google.com.
